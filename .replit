@@ -1,7 +1,32 @@
-modules = ["python-3.12"]
+modules = ["python-3.12", "nodejs-20"]
 
 [nix]
 channel = "stable-25_05"
 
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Frontend (React)"
+
+[[workflows.workflow]]
+name = "Frontend (React)"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd frontend && npm run dev"
+waitForPort = 5173
+
+[[ports]]
+localPort = 5173
+externalPort = 80
